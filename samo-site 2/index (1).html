@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SAMO Habaneros</title>
+<meta name="description" content="SAMO grows premium habanero peppers in Egypt for sauce makers, kitchens, manufacturers and distributors.">
+<link rel="icon" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;500;600;700&family=Unbounded:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a confident B2B brand site for a new Egyptian habanero farm, moody and spicy but tidy
+   IDEA the farm's own dark-studio product shots: real peppers under a single warm light on black, plus the SAMO badge
+   PICTURE the SAMO badge orbited by his six real habaneros, flames and sparks rising; a Scoville meter that turns the page story-red
+   COLOUR studio black #0e0e0d, cream #fbf3e3, habanero orange #ff6b1a, chilli red #b10f0a; green only in the logo
+   TYPE Unbounded (display) + Readex Pro (text, Latin and Arabic)
+   LAYOUT laptop: headline left, orbit right, bands below; phone: headline, orbit, buttons stacked */
+:root{color-scheme:light;--bk:#0e0e0d;--bk2:#1a1917;--g:#1c120d;--g2:#241812;--leaf:#3f8a2c;--cr:#fbf3e3;--cr2:#f3e6cc;--or:#ff6b1a;--rd:#e0301e;--ink:#1c140f;--mut:#5e5249;--disp:"Unbounded","Readex Pro",system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px;overflow-x:clip}
+body{margin:0;background:var(--cr);color:var(--ink);font:16px/1.6 "Readex Pro",system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:var(--disp);line-height:1.05;letter-spacing:-.02em;margin:0;text-wrap:balance}
+[dir=rtl] h1,[dir=rtl] h2,[dir=rtl] h3{letter-spacing:0;line-height:1.3}
+h2{font-size:clamp(30px,4.6vw,52px)}
+p{margin:0}
+.band{padding-block:clamp(56px,7vw,110px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin-inline:auto}
+.lead{font-size:clamp(16px,1.6vw,19px);max-width:60ch;color:var(--mut)}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 24px;border-radius:999px;border:2px solid currentColor;font:600 16px "Readex Pro",sans-serif;text-decoration:none;cursor:pointer;background:none;color:inherit;transition:transform .2s,background .2s,color .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.hot{background:var(--or);border-color:var(--or);color:#1b0d03}
+.btn.hot:hover{background:#ff8a3d}
+:focus-visible{outline:3px solid var(--or);outline-offset:3px}
+
+/* intro */
+#intro{position:fixed;inset:0;z-index:50;display:grid;place-items:center;overflow:hidden}
+#intro::before,#intro::after{content:"";position:absolute;top:0;bottom:0;width:50.5%;background:radial-gradient(circle at 100% 50%,#3a1c10,var(--bk) 65%);transition:transform 1s cubic-bezier(.75,0,.2,1)}
+#intro::before{left:0}
+#intro::after{right:0;background:radial-gradient(circle at 0 50%,#3a1c10,var(--bk) 65%)}
+#intro.out::before{transform:translateX(-101%)}
+#intro.out::after{transform:translateX(101%)}
+#intro .st{position:relative;z-index:1;width:min(80vw,460px);aspect-ratio:1;transition:transform .7s cubic-bezier(.6,0,.3,1),opacity .5s}
+#intro.out .st{transform:scale(1.25);opacity:0}
+#intro .ip{position:absolute;left:50%;top:50%;width:16%;margin:-13% 0 0 -8%;opacity:0;transform:scale(0);transition:transform .45s cubic-bezier(.3,1.5,.5,1),opacity .2s}
+#intro .ip img{width:100%;}
+#intro .badge{position:absolute;left:22%;top:22%;width:56%;height:56%;border-radius:50%;transform:scale(0);transition:transform .7s cubic-bezier(.3,1.6,.5,1);box-shadow:0 0 0 6px var(--cr),0 0 0 10px var(--or),0 30px 60px rgba(0,0,0,.5)}
+#intro.fin .badge{transform:scale(1)}
+#intro .lbl{position:absolute;z-index:1;bottom:clamp(40px,10vh,90px);inset-inline:0;text-align:center;color:var(--cr);font:700 clamp(18px,2.4vw,24px) var(--disp);transition:opacity .3s}
+#intro.out .lbl,#intro.out #skip{opacity:0}
+#skip{position:absolute;z-index:2;top:18px;inset-inline-end:18px;color:var(--cr);border-color:rgba(251,243,227,.4);min-height:44px;font-size:14px}
+
+/* nav */
+nav{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:20px;padding:12px max(5vw,16px);background:color-mix(in srgb,var(--bk) 90%,transparent);border-bottom:1px solid rgba(251,243,227,.08);color:var(--cr);backdrop-filter:blur(10px)}
+nav .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:900 20px var(--disp);letter-spacing:.02em}
+nav .brand img{width:44px;height:44px;border-radius:50%}
+nav .links{display:flex;gap:24px;margin-inline-start:auto}
+nav .links a{text-decoration:none;font-weight:500;opacity:.85}
+nav .links a:hover{opacity:1;color:#ffb37f}
+nav .tools{display:flex;gap:10px;align-items:center}
+#lang{min-height:44px;padding:0 18px;font-size:15px;border-color:rgba(251,243,227,.45)}
+nav .tools .btn.hot{min-height:44px;font-size:15px}
+@media(max-width:860px){nav .links{display:none}nav .tools{margin-inline-start:auto}}
+@media(max-width:420px){nav .tools .btn.hot{display:none}}
+
+/* hero */
+.hero{position:relative;overflow:clip;background:radial-gradient(ellipse at 74% 48%,#3b1a0c 0,#1a0f0a 32%,var(--bk) 62%);color:var(--cr);display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center;padding-block:clamp(40px,6vw,90px)}
+.hero>div{position:relative;z-index:1}
+.emb{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.flames{position:absolute;left:0;bottom:0;width:100%;height:clamp(130px,16vw,210px);pointer-events:none}
+.hero{padding-bottom:clamp(120px,15vw,200px)}
+.hero h1{font-size:clamp(40px,6.4vw,86px)}
+.hero h1 span{color:var(--or);display:block}
+.hero .lead{color:#eadfcd;margin-top:22px}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:30px}
+.chips span{border:1px solid rgba(251,243,227,.3);border-radius:999px;padding:6px 14px;font-size:14px;white-space:nowrap}
+.orbit{position:relative;width:min(100%,560px);aspect-ratio:1;margin-inline:auto;container-type:inline-size;transform:translate(calc(var(--mx,0)*14px),calc(var(--my,0)*14px));transition:transform .3s ease-out}
+.orbit .logo{position:absolute;left:23%;top:23%;width:54%;height:54%;border-radius:50%;box-shadow:0 0 0 2cqw var(--cr),0 0 0 3.2cqw var(--or),0 30px 60px rgba(0,0,0,.45)}
+.orbit .glow{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle,rgba(255,96,20,.42),rgba(177,15,10,.15) 45%,transparent 68%)}
+.ring{position:absolute;inset:0;animation:spin 48s linear infinite}
+.ring .op{position:absolute;left:50%;top:50%;width:13cqw;margin:-10.5cqw 0 0 -6.5cqw;transform:rotate(var(--a)) translateY(-41cqw) rotate(calc(-1*var(--a)))}
+.ring .op>div{animation:spin 48s linear infinite reverse}
+.ring .op img{width:100%;animation:bob 3s ease-in-out infinite;animation-delay:var(--d);}
+.dash{position:absolute;inset:9%;border-radius:50%;border:2px dashed rgba(251,243,227,.18)}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes bob{50%{transform:translateY(-8%) rotate(6deg)}}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}.orbit{width:min(100%,400px);grid-row:2}.hero .ctas{grid-row:3}}
+
+/* marquee */
+.mq{background:var(--or);color:#2a0e02;overflow:hidden;padding:14px 0;border-block:3px solid var(--g)}
+.mq-t{display:flex;width:max-content;animation:mq 38s linear infinite}
+[dir=rtl] .mq-t{animation-name:mqr}
+.mq-t span{display:flex;align-items:center;gap:14px;padding-inline:22px;font:700 clamp(18px,2vw,24px) var(--disp);white-space:nowrap}
+.mq-t img{width:30px;height:40px;object-fit:contain}
+@keyframes mq{to{transform:translateX(-50%)}}
+@keyframes mqr{to{transform:translateX(50%)}}
+
+/* varieties */
+.vars{background:var(--bk);color:var(--cr)}
+.vars .lead{color:#cfc4b2}
+.vhead{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.vhead img{width:100%;height:auto;max-height:460px;object-fit:contain;}
+@media(max-width:760px){.vhead{grid-template-columns:minmax(0,1fr)}}
+.vgrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);margin-top:44px;align-items:stretch}
+.stage{position:relative;border-radius:36px;background:radial-gradient(circle at 50% 38%,color-mix(in srgb,var(--vc,#ff6b1a) 38%,var(--bk2)),var(--bk2) 62%);border:1px solid rgba(251,243,227,.08);overflow:hidden;min-height:520px;display:grid;grid-template-rows:1fr auto;transition:background .6s}
+.stage .floor{position:absolute;left:25%;right:25%;top:63%;height:30px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.65),transparent)}
+.stage .big{position:relative;width:min(48%,270px);justify-self:center;align-self:center;margin-top:30px}
+.stage .big img{width:100%}
+.stage .big svg,.stage .big img{animation:bob 4s ease-in-out infinite}
+.stage .big.swap svg,.stage .big.swap img{animation:swapin .6s cubic-bezier(.3,1.6,.5,1)}
+@keyframes swapin{0%{transform:scale(.3) rotate(-40deg);opacity:0}}
+.stage .cap{position:relative;padding:28px 32px 32px}
+.stage .tag{display:inline-block;background:var(--or);color:#2a0e02;border-radius:999px;padding:4px 14px;font-size:14px;font-weight:600}
+.stage h3{font-size:clamp(30px,4.2vw,54px);margin-top:12px;color:var(--cr)}
+.stage .vsub{font-weight:600;color:color-mix(in srgb,var(--vc) 55%,#fff);margin-top:6px}
+.stage p{font-size:17px;margin-top:6px;color:#d8cdbb}
+.vlist{display:grid;gap:10px;align-content:center}
+.vb{display:grid;grid-template-columns:52px minmax(0,1fr);gap:14px;align-items:center;text-align:start;padding:10px 16px;border-radius:20px;border:2px solid transparent;background:var(--bk2);cursor:pointer;font:inherit;color:inherit;transition:border-color .2s,transform .2s}
+.vb:hover{transform:translateX(4px)}
+[dir=rtl] .vb:hover{transform:translateX(-4px)}
+.vb[aria-pressed=true]{border-color:var(--or);background:#24201c}
+.vb svg,.vb img{width:42px;height:50px;object-fit:contain}
+.vb b{display:block;font:700 17px var(--disp)}
+[dir=rtl] .vb b{font-family:"Readex Pro",sans-serif}
+.vb small{color:#b9ad9a;font-size:14px}
+@media(max-width:860px){.vgrid{grid-template-columns:minmax(0,1fr)}.stage{min-height:420px}.vlist{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.vb{grid-template-columns:minmax(0,1fr);justify-items:start;padding:12px}.vb svg{width:34px;height:40px}}
+
+/* facts */
+.facts{background:var(--bk);color:var(--cr);border-top:1px solid rgba(251,243,227,.07)}
+.fgrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin:0}
+.fgrid>div{background:linear-gradient(180deg,#1f1c19,#161513);border:1px solid rgba(251,243,227,.09);border-radius:24px;padding:20px 20px 24px;display:grid;grid-template-rows:110px auto auto;gap:6px}
+.fg{display:grid;place-items:center;background:radial-gradient(closest-side,rgba(255,107,26,.2),rgba(255,107,26,0))}
+.fg svg{width:100%;height:100%}
+.fg img{height:96px;width:auto;}
+.fgrid dt{color:#ff9a5a;font-size:14px;font-weight:600;margin-top:10px}
+.fgrid dd{margin:0;font:700 clamp(16px,1.35vw,18px)/1.35 var(--disp)}
+[dir=rtl] .fgrid dd{font-family:"Readex Pro",sans-serif}
+.fgrid i{font-style:italic}
+.cmp{width:100%;display:grid;gap:10px;padding:0 6px}
+.cmp div{display:grid;grid-template-columns:68px minmax(0,1fr);gap:8px;align-items:center;font-size:13px;color:#cfc4b2}
+.cmp span{height:12px;border-radius:999px;background:linear-gradient(90deg,#ffb020,#ff6b1a,#d7261e)}
+[dir=rtl] .cmp span{background:linear-gradient(-90deg,#ffb020,#ff6b1a,#d7261e)}
+.cmp .j span{width:4%;background:#6a9a3a}
+@media(max-width:1100px){.fgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:700px){.fgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:420px){.fgrid{grid-template-columns:minmax(0,1fr)}}
+
+/* heat lab */
+.heat{--h:0;background:color-mix(in oklab,var(--bk),#b10f0a calc(var(--h)*100%));color:var(--cr);transition:background .25s;position:relative;overflow:hidden}
+.heat .lead{color:#e8dccb}
+.hgrid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,4vw,60px);align-items:center;margin-top:40px}
+.hpep{position:relative;aspect-ratio:1;max-width:420px;width:100%;margin-inline:auto}
+.hpep .aura{position:absolute;inset:0;border-radius:50%;pointer-events:none;background:radial-gradient(circle,rgba(255,170,40,.9),rgba(255,70,20,.4) 40%,transparent 68%);opacity:calc(var(--h)*1.1);transform:scale(calc(.6 + var(--h)*.5))}
+.hpep .emb{inset:-20% -8% 0;width:116%;height:120%}
+.hpep .pp{position:absolute;inset:14% 4%;display:grid;place-items:center;animation:shake .12s linear infinite}
+.hpep .pp img{}
+@keyframes shake{25%{transform:translate(calc(var(--amp)*1px),calc(var(--amp)*-1px)) rotate(calc(var(--amp)*.4deg))}75%{transform:translate(calc(var(--amp)*-1px),calc(var(--amp)*1px)) rotate(calc(var(--amp)*-.4deg))}}
+.read .lvl{display:inline-block;background:var(--cr);color:var(--bk);border-radius:999px;padding:5px 16px;font-weight:700;font-size:15px}
+.read .num{font:900 clamp(48px,8vw,104px)/1 var(--disp);margin-top:14px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.read .unit{font-size:16px;color:#f3d9c0}
+.read .nm{font:700 clamp(22px,2.6vw,30px) var(--disp);margin-top:20px}
+[dir=rtl] .read .nm{font-family:"Readex Pro",sans-serif}
+.read .jx{margin-top:6px;color:#f3d9c0;font-size:17px}
+.meter{margin-top:30px;position:relative}
+.bar{height:22px;border-radius:999px;background:linear-gradient(90deg,#3f8a2c,#9bbf2e 30%,#ffd23a 52%,#ff8a1e 72%,#e0301e 90%,#7a0b0b);position:relative}
+[dir=rtl] .bar{background:linear-gradient(-90deg,#3f8a2c,#9bbf2e 30%,#ffd23a 52%,#ff8a1e 72%,#e0301e 90%,#7a0b0b)}
+.bar .zone{position:absolute;top:-6px;bottom:-6px;border:2px dashed var(--cr);border-radius:999px}
+#heatR{position:absolute;inset:-12px 0;width:100%;margin:0;appearance:none;-webkit-appearance:none;background:none;cursor:grab;height:46px}
+#heatR::-webkit-slider-thumb{-webkit-appearance:none;width:44px;height:44px;border-radius:50%;background:var(--cr);border:5px solid var(--bk);box-shadow:0 6px 16px rgba(0,0,0,.4)}
+#heatR::-moz-range-thumb{width:34px;height:34px;border-radius:50%;background:var(--cr);border:5px solid var(--g);box-shadow:0 6px 16px rgba(0,0,0,.4)}
+#heatR::-moz-range-track{background:none}
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.presets button{min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid rgba(251,243,227,.4);background:rgba(0,0,0,.25);color:var(--cr);font:500 15px "Readex Pro",sans-serif;cursor:pointer;white-space:nowrap}
+.presets button:hover{border-color:var(--cr)}
+.presets button.on{background:var(--cr);color:var(--bk);border-color:var(--cr)}
+.presets button.samo{border-color:var(--or);background:var(--or);color:#2a0e02;font-weight:700}
+.hnote{margin-top:22px;font-size:14px;color:#e0cfbc;max-width:60ch}
+@media(max-width:800px){.hgrid{grid-template-columns:minmax(0,1fr)}.hpep{max-width:300px}}
+
+/* story */
+.route{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:48px;position:relative}
+.route::before{content:"";position:absolute;top:27px;inset-inline:28px 25%;border-top:3px dashed var(--or)}
+.stop{position:relative}
+.stop .pin{width:56px;height:56px;border-radius:50%;background:var(--bk);border:3px solid var(--g);display:grid;place-items:center}
+.stop .pin img{width:30px;height:40px;object-fit:contain}
+.stop:last-child .pin{background:var(--or);border-color:var(--or);box-shadow:0 0 0 6px rgba(255,107,26,.25)}
+.stop h3{font-size:20px;margin-top:18px;color:var(--g)}
+[dir=rtl] .stop h3{font-family:"Readex Pro",sans-serif}
+.stop p{color:var(--mut);margin-top:6px}
+@media(max-width:760px){.route{grid-template-columns:minmax(0,1fr);gap:26px}.route::before{top:20px;bottom:20px;inset-inline:27px auto;border-top:0;border-inline-start:3px dashed var(--or)}.stop{display:grid;grid-template-columns:56px minmax(0,1fr);gap:18px}.stop h3{margin-top:4px}}
+
+.flav{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,.85fr);gap:20px;margin-top:64px}
+.card{background:#fff;border-radius:28px;padding:30px}
+.card h3{font-size:22px;color:var(--g)}
+[dir=rtl] .card h3{font-family:"Readex Pro",sans-serif;font-weight:700}
+.notes{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.notes span{display:flex;align-items:center;gap:8px;padding:8px 16px;border-radius:999px;background:var(--cr);font-weight:500}
+.notes svg{width:16px;height:20px;color:var(--c)}
+.card ul{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:12px}
+.card li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;align-items:start}
+.card li svg{width:22px;height:22px;margin-top:2px}
+.card.warn{background:linear-gradient(160deg,#2a130b,var(--bk));color:var(--cr)}
+.card.warn h3{color:#ffb37f}
+.card.warn p{margin-top:14px;color:#e3d8c6}
+.card .sub{margin-top:12px;color:var(--mut)}
+@media(max-width:980px){.flav{grid-template-columns:repeat(2,minmax(0,1fr))}.card.warn{grid-column:1/-1}}
+@media(max-width:620px){.flav{grid-template-columns:minmax(0,1fr)}}
+
+/* enquiry */
+.enq{background:radial-gradient(ellipse at 85% 0,#4a1a0a 0,#1c0f0a 45%,var(--bk) 80%);color:var(--cr)}
+.egrid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,72px);align-items:start}
+.enq .lead{color:#e3d8c6;margin-top:18px}
+.who{list-style:none;padding:0;margin:30px 0 0;display:grid;gap:12px}
+.who li{display:flex;gap:14px;align-items:center;font-weight:500}
+.who li b{width:40px;height:40px;flex:none;border-radius:12px;background:rgba(255,107,26,.18);display:grid;place-items:center;color:#ffb37f}
+.who svg{width:22px;height:22px}
+.mail{margin-top:30px;font-size:15px;color:#cfc4b2}
+.mail a{color:#ffb37f;font-weight:600;overflow-wrap:anywhere}
+form{background:var(--cr);color:var(--ink);border-radius:32px;padding:clamp(22px,3.4vw,40px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.fld{display:grid;gap:6px}
+.fld.w{grid-column:1/-1}
+label,.lab{font-weight:600;font-size:15px}
+.req{color:var(--rd)}
+input,select,textarea{font:16px "Readex Pro",sans-serif;padding:12px 14px;border-radius:14px;border:1.5px solid #c9bc9f;background:#fff;color:var(--ink);width:100%;min-height:48px}
+textarea{min-height:120px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--or);box-shadow:0 0 0 3px rgba(255,107,26,.25)}
+.vchk{display:flex;flex-wrap:wrap;gap:8px}
+.vchk label{display:flex;align-items:center;gap:6px;padding:0 14px;min-height:44px;border-radius:999px;border:1.5px solid #c9bc9f;background:#fff;cursor:pointer;font-weight:500}
+.vchk input{width:18px;height:18px;min-height:0;accent-color:var(--or)}
+.vchk label:has(input:checked){border-color:var(--or);background:#fff1e6}
+.hp{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;clip-path:inset(50%)}
+.send{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:16px;align-items:center}
+.send .btn{background:var(--or);border-color:var(--or);color:#2a0e02}
+.send .btn:hover{background:#ff8a3d}
+.send .btn:disabled{opacity:.6;cursor:wait}
+.send small{color:var(--mut)}
+.msg{grid-column:1/-1;border-radius:18px;padding:18px 20px;display:none}
+.msg.ok{display:block;background:#e3f1d8;color:#1d4a17;font-weight:600}
+.msg.fb{display:grid;gap:12px;background:#fff1e6;border:1.5px solid #ffc49c}
+.msg.fb textarea{min-height:130px;font-size:14px}
+.msg.fb .row{display:flex;flex-wrap:wrap;gap:10px}
+.msg.fb .btn{min-height:44px;font-size:15px}
+@media(max-width:860px){.egrid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){form{grid-template-columns:minmax(0,1fr)}}
+
+/* instagram + footer */
+.ig{background:linear-gradient(100deg,#ff6b1a,#e0301e);color:#2a0e02;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px}
+.ig h2{font-size:clamp(28px,4vw,48px)}
+.ig .at{font:900 clamp(22px,3vw,34px) var(--disp);margin-top:8px;overflow-wrap:anywhere}
+.ig .btn{background:var(--bk);border-color:var(--bk);color:var(--cr)}
+.ig .btn svg{width:22px;height:22px}
+footer{background:var(--bk);color:#cfc4b2;padding:40px max(5vw,16px);display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between;font-size:15px}
+footer .brand{display:flex;gap:12px;align-items:center;color:var(--cr);font:900 18px var(--disp)}
+footer img{width:52px;height:52px;border-radius:50%}
+footer nav{all:unset;display:flex;flex-wrap:wrap;gap:18px}
+footer a{text-decoration:none;color:#ffb37f}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<div id="intro" aria-hidden="true">
+  <div class="st" id="ist"><img class="badge" src="logo.png" alt=""></div>
+  <div class="lbl" id="ilbl">SAMO</div>
+  <button class="btn" id="skip" type="button" data-i="skip">Skip</button>
+</div>
+
+<nav aria-label="Main">
+  <a class="brand" href="#top"><img src="logo.png" alt="SAMO logo"><span>SAMO</span></a>
+  <div class="links">
+    <a href="#varieties" data-i="n1">Varieties</a>
+    <a href="#heat" data-i="n2">Heat</a>
+    <a href="#story" data-i="n3">Story</a>
+    <a href="https://www.instagram.com/samohabaneros/" target="_blank" rel="noopener">Instagram</a>
+  </div>
+  <div class="tools">
+    <button class="btn" id="lang" type="button" lang="ar">عربي</button>
+    <a class="btn hot" href="#enquire" data-i="n4">Enquire</a>
+  </div>
+</nav>
+
+<header class="hero band" id="top">
+  <canvas class="emb" id="emb1" aria-hidden="true"></canvas>
+  <canvas class="flames" id="fl1" aria-hidden="true"></canvas>
+  <div>
+    <h1><span data-i="h1a">Premium habaneros,</span><span data-i="h1b">born hot.</span></h1>
+    <p class="lead" data-i="hp">SAMO grows habanero peppers in Egypt for the businesses that cook with fire: sauce makers, kitchens, food manufacturers and distributors.</p>
+    <div class="ctas">
+      <a class="btn hot" href="#enquire" data-i="c1">Enquire about supply</a>
+      <a class="btn" href="#varieties" data-i="c2">Explore the varieties</a>
+    </div>
+    <div class="chips"><span><i>Capsicum chinense</i></span><span data-i="ch2">100,000–350,000 Scoville</span><span data-i="ch3">Six varieties</span></div>
+  </div>
+  <div class="orbit" id="orbit">
+    <div class="glow"></div><div class="dash"></div>
+    <div class="ring" id="ring"></div>
+    <img class="logo" src="logo.png" alt="SAMO, Premium Habaneros, Born Hot">
+  </div>
+</header>
+
+<div class="mq" aria-hidden="true"><div class="mq-t" id="mq"></div></div>
+
+<section class="vars band" id="varieties">
+  <div class="wrap">
+    <div class="vhead">
+      <div>
+        <h2 data-i="vt">Meet the lineup</h2>
+        <p class="lead" style="margin-top:16px" data-i="vp">Six habaneros grown by SAMO, each with its own colour, character and name. Pick one to see it up close.</p>
+      </div>
+      <img src="img/lineup.png" alt="SAMO's six habanero varieties lined up on black: yellow, red, orange, crème, chocolate and white" width="1198" height="721">
+    </div>
+    <div class="vgrid">
+      <div class="stage" id="stage">
+        <div class="floor"></div>
+        <div class="big" id="big"></div>
+        <div class="cap"><span class="tag" id="vtag"></span><h3 id="vname"></h3><div class="vsub" id="vsub"></div><p id="vdesc"></p></div>
+      </div>
+      <div class="vlist" id="vlist" role="group" aria-label="Varieties"></div>
+    </div>
+  </div>
+</section>
+
+<section class="facts band" aria-labelledby="ft">
+  <div class="wrap">
+    <h2 id="ft" style="margin-bottom:36px" data-i="ft">The habanero at a glance</h2>
+    <dl class="fgrid" id="facts"></dl>
+  </div>
+</section>
+
+<section class="heat band" id="heat">
+  <div class="wrap">
+    <h2 data-i="ht">Do you think you can handle it?</h2>
+    <p class="lead" style="margin-top:16px" data-i="hp2">Drag the meter up the Scoville scale and watch the page heat up. Every step along the bar is roughly ten times hotter than the one before.</p>
+    <div class="hgrid">
+      <div class="hpep" aria-hidden="true">
+        <div class="aura"></div>
+        <canvas class="emb" id="emb2"></canvas>
+        <div class="pp"><img src="img/pair.png" alt=""></div>
+      </div>
+      <div class="read" aria-live="polite">
+        <span class="lvl" id="lvl"></span>
+        <div class="num" id="num">0</div>
+        <div class="unit" data-i="unit">Scoville heat units</div>
+        <div class="nm" id="nm"></div>
+        <div class="jx" id="jx"></div>
+        <div class="meter">
+          <div class="bar"><div class="zone" id="zone"></div></div>
+          <input type="range" id="heatR" min="0" max="1000" value="390" aria-label="Scoville level">
+        </div>
+        <div class="presets" id="presets"></div>
+      </div>
+    </div>
+    <p class="hnote" data-i="hn">Comparison peppers show typical published ranges. Most of a habanero's heat sits in the white inner ribs, so removing them tames the pepper.</p>
+  </div>
+</section>
+
+<section class="band" id="story">
+  <div class="wrap">
+    <h2 data-i="st">From the Amazon to the Nile</h2>
+    <div class="route" id="route"></div>
+    <div class="flav">
+      <div class="card">
+        <h3 data-i="fl">Fire with a fruity heart</h3>
+        <p class="sub" data-i="flp">Beneath the intense heat is a sweet, fruity and floral taste.</p>
+        <div class="notes" id="notes"></div>
+      </div>
+      <div class="card">
+        <h3 data-i="us">Popular uses</h3>
+        <ul id="uses"></ul>
+      </div>
+      <div class="card warn">
+        <h3 data-i="hw">Handle with care</h3>
+        <p data-i="hwp">Wear gloves when cutting habaneros and avoid touching your eyes. Store fresh peppers in the refrigerator, where they keep for 1 to 2 weeks.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="enq band" id="enquire">
+  <div class="wrap egrid">
+    <div>
+      <h2 data-i="et">Let's talk supply</h2>
+      <p class="lead" data-i="ep">Tell us what you need, which varieties and roughly how much, and the SAMO team will get back to you.</p>
+      <ul class="who" id="who"></ul>
+      <p class="mail"><span data-i="em">Prefer email?</span> <a href="mailto:samohabanero@gmail.com" dir="ltr">samohabanero@gmail.com</a></p>
+    </div>
+    <form id="form" novalidate>
+      <div class="fld"><label for="f-name"><span data-i="fn">Name</span> <span class="req">*</span></label><input id="f-name" name="name" required autocomplete="name"></div>
+      <div class="fld"><label for="f-co" data-i="fc">Company</label><input id="f-co" name="company" autocomplete="organization"></div>
+      <div class="fld"><label for="f-mail"><span data-i="fe">Email</span> <span class="req">*</span></label><input id="f-mail" name="email" type="email" required autocomplete="email" dir="ltr"></div>
+      <div class="fld"><label for="f-tel" data-i="ft2">Phone or WhatsApp</label><input id="f-tel" name="phone" type="tel" autocomplete="tel" dir="ltr"></div>
+      <div class="fld"><label for="f-type" data-i="fty">Business type</label><select id="f-type" name="business"></select></div>
+      <div class="fld"><label for="f-qty" data-i="fq">Estimated quantity</label><input id="f-qty" name="quantity" data-ip="fqp" placeholder="e.g. 50 kg per week"></div>
+      <div class="fld w"><span class="lab" data-i="fv">Varieties you're interested in</span><div class="vchk" id="vchk"></div></div>
+      <div class="fld w"><label for="f-msg"><span data-i="fm">Message</span> <span class="req">*</span></label><textarea id="f-msg" name="message" required data-ip="fmp" placeholder="Delivery city, timing, fresh or dried, anything else we should know"></textarea></div>
+      <input class="hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <div class="send"><button class="btn" type="submit" id="sendB" data-i="fs">Send enquiry</button><small data-i="fr">Fields marked * are required.</small></div>
+      <div class="msg" id="msg" role="status"></div>
+    </form>
+  </div>
+</section>
+
+<section class="ig band">
+  <div>
+    <h2 data-i="it">Follow the harvest</h2>
+    <div class="at" dir="ltr">@samohabaneros</div>
+  </div>
+  <a class="btn" href="https://www.instagram.com/samohabaneros/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg><span data-i="io">Open Instagram</span></a>
+</section>
+
+<footer>
+  <div class="brand"><img src="logo.png" alt=""><span data-i="fo">SAMO Habaneros. Grown in Egypt.</span></div>
+  <nav aria-label="Footer"><a href="mailto:samohabanero@gmail.com" dir="ltr">samohabanero@gmail.com</a><a href="https://www.instagram.com/samohabaneros/" target="_blank" rel="noopener">Instagram</a><span>© 2026 SAMO</span></nav>
+</footer>
+
+
+
+<script>
+{
+if(location.hash==='#ar'){try{localStorage.setItem('samo-lang','ar')}catch(e){}}
+const V=[
+ {k:'red',c:'#d7261e',en:['El Diablo','Glossy, deep red and fierce.','Fierce','Red habanero'],ar:['El Diablo','أحمر داكن لامع وشرس.','شرس','هابانيرو أحمر']},
+ {k:'yellow',c:'#f5b400',en:['Heat Hazard','Bright and fruity.','Fruity','Yellow habanero'],ar:['Heat Hazard','زاهٍ وفاكهي.','فاكهي','هابانيرو أصفر']},
+ {k:'orange',c:'#ff7a1a',en:['Inferno','The classic and most popular habanero.','Classic','Orange habanero'],ar:['Inferno','الهابانيرو الكلاسيكي والأكثر شعبية.','كلاسيكي','هابانيرو برتقالي']},
+ {k:'creme',c:'#f2c48a',en:['The Crème Reaper','Pale crème skin with a fiery bite.','Pale and fiery','Crème habanero'],ar:['The Crème Reaper','قشرة كريمية فاتحة ولسعة نارية.','فاتح وناري','هابانيرو كريمي']},
+ {k:'white',c:'#efe8cf',en:['White Widow','Small, with a citrusy taste.','Citrusy','White habanero'],ar:['White Widow','صغير الحجم بطعم حمضي.','حمضي','هابانيرو أبيض']},
+ {k:'choc',c:'#7a3b1e',en:['Afterburn','Dark brown, earthy and smoky.','Smoky','Chocolate habanero'],ar:['Afterburn','بني داكن، بطعم ترابي ومدخّن.','مدخّن','هابانيرو شوكولاتة']}
+];
+const LAD=[
+ {en:'Bell pepper',ar:'فلفل رومي',lo:0,hi:0},
+ {en:'Poblano',ar:'بوبلانو',lo:1000,hi:1500},
+ {en:'Jalapeño',ar:'هالابينو',lo:2500,hi:8000},
+ {en:'Serrano',ar:'سيرانو',lo:10000,hi:23000},
+ {en:'Cayenne',ar:'كايين',lo:30000,hi:50000},
+ {en:'Habanero',ar:'هابانيرو',lo:100000,hi:350000}
+];
+const T={
+en:{skip:'Skip',n1:'Varieties',n2:'Heat',n3:'Story',n4:'Enquire',h1a:'Premium habaneros,',h1b:'born hot.',hp:'SAMO grows habanero peppers in Egypt for the businesses that cook with fire: sauce makers, kitchens, food manufacturers and distributors.',c1:'Enquire about supply',c2:'Explore the varieties',ch2:'100,000–350,000 Scoville',ch3:'Six varieties',vt:'Meet the lineup',vp:'Six habaneros grown by SAMO, each with its own colour, character and name. Pick one to see it up close.',pq:'Can you handle it?',py:'Yes',pn:'No',ft:'The habanero at a glance',ht:'Do you think you can handle it?',hp2:'Drag the meter up the Scoville scale and watch the page heat up. Every step along the bar is roughly ten times hotter than the one before.',unit:'Scoville heat units',hn:"Comparison peppers show typical published ranges. Most of a habanero's heat sits in the white inner ribs, so removing them tames the pepper.",st:'From the Amazon to the Nile',fl:'Fire with a fruity heart',flp:'Beneath the intense heat is a sweet, fruity and floral taste.',us:'Popular uses',hw:'Handle with care',hwp:'Wear gloves when cutting habaneros and avoid touching your eyes. Store fresh peppers in the refrigerator, where they keep for 1 to 2 weeks.',et:"Let's talk supply",ep:'Tell us what you need, which varieties and roughly how much, and the SAMO team will get back to you.',em:'Prefer email?',fn:'Name',fc:'Company',fe:'Email',ft2:'Phone or WhatsApp',fty:'Business type',fq:'Estimated quantity',fqp:'e.g. 50 kg per week',fv:"Varieties you're interested in",fm:'Message',fmp:'Delivery city, timing, fresh or dried, anything else we should know',fs:'Send enquiry',fr:'Fields marked * are required.',it:'Follow the harvest',io:'Open Instagram',fo:'SAMO Habaneros. Grown in Egypt.',
+ lv:['No heat','Mild','Warm','Hot','Very hot','SAMO territory'],jx:n=>n<1?'Cooler than a jalapeño':n==1?'About as hot as a jalapeño':`About ${n} jalapeños' worth of heat`,full:'Go full SAMO',sending:'Sending…',ok:'Thank you. Your enquiry is on its way to the SAMO team.',fb:"This page couldn't send your enquiry directly. Copy it below and email it to samohabanero@gmail.com.",copy:'Copy enquiry',copied:'Copied',mailb:'Open in email app',bad:'Please fill in your name, a valid email and a message.',any:'Any',
+ facts:[['Species','<i>Capsicum chinense</i>'],['Origin','Amazon region of South America'],['Heat','100,000 to 350,000 Scoville units'],['Compared to a jalapeño','Roughly 20 to 100 times hotter'],['Size','Small and lantern-shaped, 2 to 6 cm']],
+ route:[['Amazon, South America','Domesticated here thousands of years ago.'],['Caribbean and Yucatán','Spread north; Mexico\'s Yucatán Peninsula is now its most famous growing region.'],['Havana, Cuba','The old trading hub that gave the habanero its name.'],['Egypt','Grown by SAMO for Egyptian businesses.']],
+ notes:['Apricot','Citrus','Tropical fruit','Floral','Sweet'],
+ uses:['Hot sauces and salsas','Marinades and jerk seasoning','Pairings with mango, pineapple and other fruit','Dried pods, powder and flakes'],
+ who:['Sauce and condiment makers','Restaurants and hotels','Food manufacturers','Distributors and wholesalers'],other:'Other'},
+ar:{skip:'تخطَّ',n1:'الأصناف',n2:'الحرارة',n3:'الحكاية',n4:'تواصل معنا',h1a:'هابانيرو فاخر،',h1b:'وُلد حارًّا.',hp:'تزرع SAMO فلفل الهابانيرو في مصر للشركات التي تطبخ بالنار: مصانع الصوصات والمطابخ ومصنّعي الأغذية والموزّعين.',c1:'استفسر عن التوريد',c2:'اكتشف الأصناف',ch2:'١٠٠ ألف – ٣٥٠ ألف سكوفيل',ch3:'ستة أصناف',vt:'تعرّف على التشكيلة',vp:'ستة أصناف من الهابانيرو تزرعها SAMO، لكل منها لونه وشخصيته واسمه. اختر صنفًا لتراه عن قرب.',pq:'هل تتحمّلها؟',py:'نعم',pn:'لا',ft:'الهابانيرو في لمحة',ht:'هل تظن أنك تتحمّلها؟',hp2:'اسحب المؤشر على مقياس سكوفيل وشاهد الصفحة تسخن. كل خطوة على الشريط أحرّ بعشر مرات تقريبًا من التي قبلها.',unit:'وحدة حرارة سكوفيل',hn:'أنواع الفلفل للمقارنة تعرض نطاقات منشورة شائعة. معظم حرارة الهابانيرو في العروق البيضاء الداخلية، وإزالتها تهدّئ الفلفل.',st:'من الأمازون إلى النيل',fl:'نار بقلب فاكهي',flp:'تحت الحرارة الشديدة طعم حلو وفاكهي وزهري.',us:'استخدامات شائعة',hw:'تعامل بحذر',hwp:'ارتدِ القفازات عند تقطيع الهابانيرو وتجنّب لمس عينيك. احفظ الفلفل الطازج في الثلاجة، ويبقى صالحًا من أسبوع إلى أسبوعين.',et:'لنتحدث عن التوريد',ep:'أخبرنا بما تحتاجه، والأصناف، والكمية التقريبية، وسيتواصل معك فريق SAMO.',em:'تفضّل البريد الإلكتروني؟',fn:'الاسم',fc:'الشركة',fe:'البريد الإلكتروني',ft2:'الهاتف أو واتساب',fty:'نوع النشاط',fq:'الكمية التقديرية',fqp:'مثال: ٥٠ كجم أسبوعيًا',fv:'الأصناف التي تهمّك',fm:'رسالتك',fmp:'مدينة التسليم، التوقيت، طازج أو مجفف، وأي تفاصيل أخرى',fs:'أرسل الاستفسار',fr:'الحقول المعلّمة بـ * مطلوبة.',it:'تابع الحصاد',io:'افتح إنستغرام',fo:'SAMO هابانيرو. مزروع في مصر.',
+ lv:['بلا حرارة','خفيف','دافئ','حار','حار جدًا','منطقة SAMO'],jx:n=>n<1?'أهدأ من الهالابينو':n==1?'بحرارة الهالابينو تقريبًا':`حرارة تعادل نحو ${n} حبة هالابينو`,full:'أقصى حرارة SAMO',sending:'جارٍ الإرسال…',ok:'شكرًا لك، استفسارك في طريقه إلى فريق SAMO.',fb:'تعذّر إرسال استفسارك مباشرة من هذه الصفحة. انسخه من الأسفل وأرسله إلى samohabanero@gmail.com.',copy:'انسخ الاستفسار',copied:'تم النسخ',mailb:'افتح في تطبيق البريد',bad:'يرجى كتابة الاسم وبريد إلكتروني صحيح ورسالة.',any:'أي صنف',
+ facts:[['النوع','<i>Capsicum chinense</i>'],['الموطن','منطقة الأمازون في أمريكا الجنوبية'],['الحرارة','من ١٠٠ ألف إلى ٣٥٠ ألف وحدة سكوفيل'],['مقارنة بالهالابينو','أحرّ بنحو ٢٠ إلى ١٠٠ مرة'],['الحجم','صغير على شكل فانوس، من ٢ إلى ٦ سم']],
+ route:[['الأمازون، أمريكا الجنوبية','استُؤنس هنا قبل آلاف السنين.'],['الكاريبي ويوكاتان','انتشر شمالًا، وأصبحت شبه جزيرة يوكاتان في المكسيك أشهر مناطق زراعته.'],['هافانا، كوبا','الميناء التجاري القديم الذي منح الهابانيرو اسمه.'],['مصر','تزرعه SAMO للشركات المصرية.']],
+ notes:['مشمش','حمضيات','فواكه استوائية','زهري','حلو'],
+ uses:['الصوصات الحارة والسالسا','التتبيلات وتوابل الجيرك','مع المانجو والأناناس والفواكه الأخرى','قرون مجففة وبودرة ورقائق'],
+ who:['مصانع الصوصات والتوابل','المطاعم والفنادق','مصنّعو الأغذية','الموزّعون وتجار الجملة'],other:'أخرى'}
+};
+const FG=[
+ ()=>`<img src="img/orange.png" alt="">`,
+ ()=>`<svg viewBox="0 0 120 100"><circle cx="60" cy="50" r="40" fill="#1d2a1d" stroke="#3f6b3a" stroke-width="2"/><path d="M60 10v80M20 50h80M30 26c20 8 40 8 60 0M30 74c20-8 40-8 60 0M60 10c-22 18-22 62 0 80M60 10c22 18 22 62 0 80" fill="none" stroke="#3f6b3a" stroke-width="1.5"/><path d="M52 48c6-4 14-2 16 6s-4 18-8 24c-4-6-12-14-12-20 0-4 1-8 4-10z" fill="#4f8a3a"/><path d="M60 40c-6 0-10 5-10 10 0 7 10 18 10 18s10-11 10-18c0-5-4-10-10-10z" fill="#ff6b1a"/><circle cx="60" cy="50" r="3.5" fill="#1d2a1d"/></svg>`,
+ ()=>`<svg viewBox="0 0 120 80"><defs><linearGradient id="gg" x1="0" x2="1"><stop offset="0" stop-color="#6a9a3a"/><stop offset=".5" stop-color="#ffb020"/><stop offset="1" stop-color="#d7261e"/></linearGradient></defs><path d="M16 68a44 44 0 0 1 88 0" fill="none" stroke="#2a2723" stroke-width="12" stroke-linecap="round"/><path d="M16 68a44 44 0 0 1 88 0" fill="none" stroke="url(#gg)" stroke-width="12" stroke-linecap="round" stroke-dasharray="138" stroke-dashoffset="0"/><path d="M60 68L95 40" stroke="#fbf3e3" stroke-width="4" stroke-linecap="round"/><circle cx="60" cy="68" r="7" fill="#fbf3e3"/></svg>`,
+ t=>`<div class="cmp"><div class="j"><small>${L==='ar'?'هالابينو':'Jalapeño'}</small><span></span></div><div><small>${L==='ar'?'هابانيرو':'Habanero'}</small><span></span></div></div>`,
+ ()=>`<svg viewBox="0 0 140 80"><rect x="6" y="46" width="128" height="26" rx="4" fill="#e9d9b6"/>${Array.from({length:13},(_,k)=>`<path d="M${12+k*19.5/2} 46v${k%2?6:11}" stroke="#5a4a32" stroke-width="1.5"/>`).join('')}${[0,1,2,3,4,5,6].map(k=>`<text x="${12+k*19.5}" y="69" font-size="8" text-anchor="middle" fill="#5a4a32" font-family="sans-serif">${k}</text>`).join('')}<path d="M51 40h78" stroke="#ff6b1a" stroke-width="3"/><path d="M51 34v12M129 34v12" stroke="#ff6b1a" stroke-width="3"/><text x="90" y="28" font-size="12" text-anchor="middle" fill="#fbf3e3" font-family="sans-serif" font-weight="700">2–6 cm</text></svg>`
+];
+const NOTEC=['#ff8a1e','#f5b400','#e0301e','#ff6b1a','#d7261e'];
+const ICON=['<path d="M9 3h6v4l2 3v10a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1V10l2-3z"/><path d="M7 13h10"/>','<path d="M4 20c6 0 12-4 14-12"/><path d="M14 4l6 4-4 2"/>','<circle cx="9" cy="14" r="6"/><path d="M15 9c2-3 5-3 5-3s0 3-3 5"/>','<path d="M12 3v18M7 7l5 3 5-3M7 13l5 3 5-3"/>'];
+const WICON=['<path d="M9 3h6v4l2 3v10a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1V10l2-3z"/>','<path d="M4 11h16M6 11v9h12v-9M8 11V7a4 4 0 0 1 8 0v4"/>','<path d="M3 21V9l6 4V9l6 4V5h6v16z"/>','<path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/>'];
+let L='en',uid=0,cur=0,auto=null,E2=null;
+const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+/* fire: soft additive flame sprites rising from a zone at the bottom, plus streaking sparks */
+const SPR=(()=>{const cols=['255,206,84','255,150,36','246,96,20','214,44,12','130,20,8'];return cols.map(c=>{const k=document.createElement('canvas');k.width=k.height=64;const g=k.getContext('2d'),r=g.createRadialGradient(32,32,0,32,32,32);r.addColorStop(0,`rgba(${c},1)`);r.addColorStop(.4,`rgba(${c},.5)`);r.addColorStop(1,`rgba(${c},0)`);g.fillStyle=r;g.fillRect(0,0,64,64);return k})})();
+function fire(cv,o){if(RM||!cv.getContext)return null;const c=cv.getContext('2d'),d=Math.min(2,devicePixelRatio||1);let W=1,H=1,fl=[],sp=[],on=false,run=false,F=o.flame,S=o.sparks;
+ const rs=()=>{W=cv.width=Math.max(1,cv.clientWidth*d);H=cv.height=Math.max(1,cv.clientHeight*d)};const ro=new ResizeObserver(rs);ro.observe(cv);
+ const zx=()=>{const z=o.zone?o.zone():[0,1];return z[0]+Math.random()*(z[1]-z[0])};
+ const step=()=>{c.clearRect(0,0,W,H);c.globalCompositeOperation='lighter';
+  const base=Math.max(16*d,Math.min(W,H*1.4)*o.size),Hf=H*o.hf*(.35+.65*F);
+  const z=o.zone?o.zone():[0,1],zw=(z[1]-z[0])*W,nt=Math.max(1,Math.round(zw/(base*1.6)));const nf=F*o.rate*nt/3;for(let k=0;k<nf;k++)if(Math.random()<.8&&fl.length<700){const m=30+Math.random()*30,ti=Math.floor(Math.random()*nt),cx=z[0]*W+(ti+.5)*zw/nt,g=(Math.random()+Math.random()+Math.random()-1.5)*base*.9,hk=.6+.4*Math.sin(ti*2.1+1);fl.push({x:cx+g,cx,y:H+base*.3,vx:0,vy:-(Hf*hk/m)*(.6+Math.random()*.6),r:base*(.6+Math.random()*.5),t:0,m,ph:Math.random()*6})}
+  const ns=S*1.6;for(let k=0;k<ns;k++)if(Math.random()<.5&&sp.length<160){const m=60+Math.random()*90;sp.push({x:zx()*W,y:H-Math.random()*Hf*.6,vx:(Math.random()-.5)*1.2*d,vy:-(1.6+Math.random()*3.2)*d*(o.sv||1),t:0,m,w:(.8+Math.random()*1.2)*d,ph:Math.random()*6})}
+  fl=fl.filter(q=>q.t<q.m);
+  for(const q of fl){q.t++;const t=q.t/q.m;q.x+=(q.cx-q.x)*.045+Math.sin(q.t*.25+q.ph)*.9*d;q.y+=q.vy*(1+t*.8);
+   const sz=q.r*(1+.35*Math.sin(Math.PI*t))*(1-t*.7)*2,a=(t<.1?t/.1:1)*(1-t)**1.2*.42,ci=Math.min(4,Math.floor(t*4.6));c.globalAlpha=a;c.drawImage(SPR[ci],q.x-sz*.33,q.y-sz*.85,sz*.66,sz*1.7)}
+  sp=sp.filter(q=>q.t<q.m&&q.y>-20);c.lineCap='round';
+  for(const q of sp){q.t++;const t=q.t/q.m;q.vx+=Math.sin(q.t*.12+q.ph)*.06*d;q.x+=q.vx;q.y+=q.vy;q.vy*=.995;
+   const a=(1-t)*(.55+.45*Math.random());c.globalAlpha=a*.35;c.strokeStyle='rgb(255,120,30)';c.lineWidth=q.w*3;c.beginPath();c.moveTo(q.x,q.y);c.lineTo(q.x-q.vx*5,q.y-q.vy*5);c.stroke();
+   c.globalAlpha=a;c.strokeStyle='rgb(255,226,150)';c.lineWidth=q.w;c.beginPath();c.moveTo(q.x,q.y);c.lineTo(q.x-q.vx*4,q.y-q.vy*4);c.stroke()}
+  c.globalAlpha=1};
+ const loop=()=>{if(!on){run=false;return}run=true;step();requestAnimationFrame(loop)};
+ const io=new IntersectionObserver(e=>{on=e[0].isIntersecting;if(on&&!run)loop()});io.observe(cv);
+ return {set:(f,s2)=>{F=f;S=s2},warm:n=>{rs();for(let i=0;i<n;i++)step()}}}
+/* realistic fire: a WebGL noise shader (fbm flames rising, colour ramp ember red to hot yellow) */
+function glfire(cv,o){const gl=cv.getContext('webgl',{premultipliedAlpha:true,alpha:true,antialias:false});if(!gl)return null;
+ const vs='attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
+ const fs=`precision mediump float;uniform vec2 R;uniform float T,A,G,E;
+ float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+ float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
+ float fb(vec2 p){float v=0.,a=.5;for(int k=0;k<5;k++){v+=a*n(p);p=p*2.03+vec2(1.7,9.2);a*=.5;}return v;}
+ void main(){vec2 uv=gl_FragCoord.xy/R;float s=R.y/220.;vec2 q=vec2(gl_FragCoord.x/(220.*s),uv.y);
+  float y=uv.y/A;
+  vec2 w=vec2(fb(q*vec2(3.,2.)+vec2(0.,-T*.9)),fb(q*vec2(3.,2.)+vec2(5.2,-T*1.1)));
+  float f=fb(q*vec2(5.,3.)+w*1.4+vec2(0.,-T*2.2));
+  float b=fb(vec2(q.x*1.6+T*.05,T*.15))*.6+.4;
+  float fl=f*1.3*b-y*1.1+.1;
+  fl=clamp(fl*2.2,0.,1.)*(.72+.28*f);fl*=smoothstep(1.,.55,y);
+  vec3 c=mix(vec3(.45,.02,0.),vec3(.95,.22,.02),smoothstep(0.,.35,fl));
+  c=mix(c,vec3(1.,.58,.08),smoothstep(.3,.65,fl));c=mix(c,vec3(1.,.8,.3),smoothstep(.6,.85,fl));c=mix(c,vec3(1.,.95,.75),smoothstep(.86,.98,fl));
+  float a=smoothstep(.02,.4,fl)*G*mix(1.,smoothstep(0.,.16,uv.x)*smoothstep(1.,.84,uv.x)*smoothstep(0.,.06,uv.y),E);gl_FragColor=vec4(c*a,a);}`;
+ const sh=(t,src)=>{const x=gl.createShader(t);gl.shaderSource(x,src);gl.compileShader(x);return x};
+ const pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,vs));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,fs));gl.linkProgram(pr);
+ if(!gl.getProgramParameter(pr,gl.LINK_STATUS))return null;gl.useProgram(pr);
+ const bf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,bf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
+ const lp=gl.getAttribLocation(pr,'p');gl.enableVertexAttribArray(lp);gl.vertexAttribPointer(lp,2,gl.FLOAT,false,0,0);
+ const uR=gl.getUniformLocation(pr,'R'),uT=gl.getUniformLocation(pr,'T'),uA=gl.getUniformLocation(pr,'A'),uG=gl.getUniformLocation(pr,'G'),uE=gl.getUniformLocation(pr,'E');
+ let A=o.a,G=o.g,on=false,run=false,t0=performance.now();const sc=o.scale||.75;
+ const rs=()=>{cv.width=Math.max(1,cv.clientWidth*sc);cv.height=Math.max(1,cv.clientHeight*sc);gl.viewport(0,0,cv.width,cv.height)};const ro=new ResizeObserver(rs);ro.observe(cv);rs();
+ const draw=t=>{gl.uniform2f(uR,cv.width,cv.height);gl.uniform1f(uT,t);gl.uniform1f(uA,A);gl.uniform1f(uG,G);gl.uniform1f(uE,o.edge?1:0);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);gl.drawArrays(gl.TRIANGLE_STRIP,0,4)};
+ const loop=()=>{if(!on){run=false;return}run=true;draw((performance.now()-t0)/1000);requestAnimationFrame(loop)};
+ if(RM){draw(3);return {set:(a,g)=>{A=a;G=g;draw(3)},draw}}
+ const io=new IntersectionObserver(e=>{on=e[0].isIntersecting;if(on&&!run)loop()});io.observe(cv);
+ return {set:(a,g)=>{A=a;G=g},draw}}
+const $=s=>document.querySelector(s);
+
+const pv=v=>`<img src="img/${v.k}.png" alt="${v[L][3]}" draggable="false" loading="eager">`;
+
+/* orbit + marquee */
+$('#ring').innerHTML=V.map((v,i)=>`<div class="op" style="--a:${i*60}deg;--d:${-i*.5}s"><div>${pv(v)}</div></div>`).join('');
+function mq(){const one=V.map(v=>`<span>${pv(v)}<bdi>${v[L][0]}</bdi></span>`).join('');$('#mq').innerHTML=one+one+one+one}
+
+/* varieties */
+function show(i,user){cur=i;const v=V[i],t=v[L],s=$('#stage');s.style.setProperty('--vc',v.c);
+ const b=$('#big');b.classList.remove('swap');b.innerHTML=pv(v);void b.offsetWidth;b.classList.add('swap');
+ $('#vname').textContent=t[0];$('#vsub').textContent=t[3];$('#vdesc').textContent=t[1];$('#vtag').textContent=t[2];
+ document.querySelectorAll('.vb').forEach((x,j)=>x.setAttribute('aria-pressed',j===i));
+ if(user&&auto){clearInterval(auto);auto=null}}
+function vlist(){$('#vlist').innerHTML=V.map((v,i)=>`<button class="vb" type="button" aria-pressed="false" data-v="${i}">${pv(v)}<span><b>${v[L][0]}</b><small>${v[L][3]}. ${v[L][1]}</small></span></button>`).join('')}
+$('#vlist').addEventListener('click',e=>{const b=e.target.closest('.vb');if(b)show(+b.dataset.v,true)});
+
+/* heat lab */
+const LO=2.5,HI=Math.log10(350000);
+const posOf=s=>s<=0?0:Math.max(0,(Math.log10(s)-LO)/(HI-LO));
+const shuOf=p=>p<=0.004?0:Math.round(10**(LO+p*(HI-LO)));
+const fmt=n=>new Intl.NumberFormat(L==='ar'?'ar-EG':'en-US').format(n);
+function snap(n){return n<1000?Math.round(n/10)*10:n<100000?Math.round(n/100)*100:Math.round(n/1000)*1000}
+function heat(){const p=$('#heatR').value/1000,s=snap(shuOf(p)),t=T[L],sec=$('#heat');
+ sec.style.setProperty('--h',p.toFixed(3));sec.style.setProperty('--amp',(p>.55?(p-.55)*9:0).toFixed(2));
+ let k=0;LAD.forEach((d,j)=>{if(s>=(d.lo||0)*(j?0.6:1))k=j});
+ const lv=s===0?0:s<1500?1:s<9000?2:s<60000?3:s<100000?4:5;
+ $('#lvl').textContent=t.lv[lv];$('#num').textContent=fmt(s);
+ $('#nm').textContent=LAD[k][L]+(LAD[k].hi?` · ${fmt(LAD[k].lo)}–${fmt(LAD[k].hi)}`:'');
+ const j=Math.round(s/3500);$('#jx').textContent=t.jx(j<1?0:j==1?1:fmt(j));
+ E2&&E2.set(.22+.68*p,Math.min(1,Math.max(0,p-.08)*1.7));
+ document.querySelectorAll('.presets button[data-k]').forEach(b=>b.classList.toggle('on',+b.dataset.k===k&&lv!==5||(+b.dataset.k===5&&lv===5)))}
+function mix(a,b,t){const h=x=>[1,3,5].map(i=>parseInt(x.slice(i,i+2),16)),A=h(a),B=h(b);return '#'+A.map((v,i)=>Math.round(v+(B[i]-v)*t).toString(16).padStart(2,'0')).join('')}
+function presets(){$('#presets').innerHTML=LAD.map((d,i)=>`<button type="button" data-k="${i}">${d[L]}</button>`).join('')+`<button type="button" class="samo" data-full="1">${T[L].full}</button>`}
+let anim=null;
+function glide(to){cancelAnimationFrame(anim);const r=$('#heatR'),from=+r.value,t0=performance.now(),D=matchMedia('(prefers-reduced-motion:reduce)').matches?1:900;
+ const step=t=>{const k=Math.min(1,(t-t0)/D),e=1-(1-k)**3;r.value=from+(to-from)*e;heat();if(k<1)anim=requestAnimationFrame(step)};anim=requestAnimationFrame(step)}
+$('#presets').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.full){glide(1000);return}const d=LAD[+b.dataset.k];glide(d.hi?posOf(Math.sqrt(d.lo*d.hi))*1000:0)});
+$('#heatR').addEventListener('input',()=>{cancelAnimationFrame(anim);heat()});
+
+{const z=$('#zone'),a=posOf(100000)*100;z.style.insetInlineStart=a+'%';z.style.insetInlineEnd='0'}
+
+/* story, flavour, who */
+function lists(){const t=T[L];
+ $('#facts').innerHTML=t.facts.map((f,i)=>`<div><div class="fg" aria-hidden="true">${FG[i](t)}</div><dt>${f[0]}</dt><dd>${f[1]}</dd></div>`).join('');
+ const rc=[V[4],V[1],V[2],V[0]];
+ $('#route').innerHTML=t.route.map((r,i)=>`<div class="stop"><div class="pin">${pv(rc[i])}</div><div><h3>${r[0]}</h3><p>${r[1]}</p></div></div>`).join('');
+ $('#notes').innerHTML=t.notes.map((n,i)=>`<span style="--c:${NOTEC[i]}"><svg viewBox="0 0 20 26" aria-hidden="true"><path fill="currentColor" d="M10 1c2 6 9 9 8 16-.6 5-4 8-8 8s-8-3-8-8c0-5 4-6 4-11 2 2 3 3 4-5z"/><path fill="#ffe08a" d="M10 13c1 3 4 4 4 7 0 2.5-2 4-4 4s-4-1.5-4-4c0-3 3-4 4-7z"/></svg>${n}</span>`).join('');
+ $('#uses').innerHTML=t.uses.map((u,i)=>`<li><svg viewBox="0 0 24 24" fill="none" stroke="#e0301e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ICON[i]}</svg><span>${u}</span></li>`).join('');
+ $('#who').innerHTML=t.who.map((w,i)=>`<li><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">${WICON[i]}</svg></b>${w}</li>`).join('');
+ const sel=$('#f-type'),sv=sel.selectedIndex;sel.innerHTML=t.who.concat(t.other).map((w,i)=>`<option value="${T.en.who.concat('Other')[i]}">${w}</option>`).join('');sel.selectedIndex=Math.max(0,sv);
+ const chk=[...document.querySelectorAll('#vchk input')].map(x=>x.checked);
+ $('#vchk').innerHTML=V.map((v,i)=>`<label><input type="checkbox" name="varieties" value="${v.en[3]} (${v.en[0]})"${chk[i]?' checked':''}>${v[L][0]}</label>`).join('')}
+
+/* language */
+function setLang(l){L=l;const t=T[l],h=document.documentElement;h.lang=l;h.dir=l==='ar'?'rtl':'ltr';
+ document.querySelectorAll('[data-i]').forEach(e=>{if(t[e.dataset.i]!=null)e.textContent=t[e.dataset.i]});
+ document.querySelectorAll('[data-ip]').forEach(e=>e.placeholder=t[e.dataset.ip]);
+ const b=$('#lang');b.textContent=l==='ar'?'English':'عربي';b.lang=l==='ar'?'en':'ar';
+ document.title=l==='ar'?'SAMO هابانيرو':'SAMO Habaneros';
+ mq();vlist();show(cur);presets();heat();lists();
+ try{localStorage.setItem('samo-lang',l)}catch(e){}}
+$('#lang').addEventListener('click',()=>setLang(L==='en'?'ar':'en'));
+
+/* hero parallax */
+{const o=$('#orbit');$('.hero').addEventListener('pointermove',e=>{const r=e.currentTarget.getBoundingClientRect();o.style.setProperty('--mx',((e.clientX-r.left)/r.width-.5).toFixed(3));o.style.setProperty('--my',((e.clientY-r.top)/r.height-.5).toFixed(3))})}
+
+/* enquiry */
+const TO='samohabanero@gmail.com';
+/* Web3Forms access key (emailed to samohabanero@gmail.com by web3forms.com). Safe to keep in the page. */
+const W3F_KEY='cfcc9405-8f7e-4c54-9dba-02627954ef5d';
+$('#form').addEventListener('submit',e=>{e.preventDefault();const f=e.target,t=T[L],m=$('#msg'),b=$('#sendB');
+ if(!f.checkValidity()){m.className='msg fb';m.innerHTML='';m.textContent=t.bad;f.querySelector(':invalid').focus();return}
+ if(f._honey.value)return;
+ const fd=new FormData(f),d={name:fd.get('name'),company:fd.get('company'),email:fd.get('email'),phone:fd.get('phone'),business:fd.get('business'),quantity:fd.get('quantity'),varieties:fd.getAll('varieties').join(', ')||'Any',message:fd.get('message'),language:L==='ar'?'Arabic':'English'};
+ const body=Object.assign({access_key:W3F_KEY,subject:`New SAMO enquiry from ${d.name}${d.company?' ('+d.company+')':''}`,from_name:'SAMO website',replyto:d.email,botcheck:false},d);
+ b.disabled=true;b.textContent=t.sending;m.className='msg';
+ const done=()=>{b.disabled=false;b.textContent=t.fs};
+ const fail=()=>{done();const txt=Object.entries(d).filter(x=>x[1]).map(x=>`${x[0][0].toUpperCase()+x[0].slice(1)}: ${x[1]}`).join('\n');
+  m.className='msg fb';m.innerHTML=`<p></p><textarea readonly aria-label="Enquiry text"></textarea><div class="row"><button type="button" class="btn" id="cpy"></button><a class="btn" id="mlt"></a></div>`;
+  m.querySelector('p').textContent=t.fb;m.querySelector('textarea').value=txt;
+  const c=m.querySelector('#cpy');c.textContent=t.copy;c.onclick=()=>{navigator.clipboard?.writeText(txt).then(()=>c.textContent=t.copied,()=>m.querySelector('textarea').select())};
+  const a=m.querySelector('#mlt');a.textContent=t.mailb;a.href=`mailto:${TO}?subject=${encodeURIComponent(body.subject)}&body=${encodeURIComponent(txt)}`};
+ if(!/^[0-9a-f-]{36}$/i.test(W3F_KEY)){fail();return}
+ fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(body)})
+  .then(r=>r.json()).then(j=>{if(String(j.success)==='true'){done();m.className='msg ok';m.textContent=t.ok;f.reset()}else fail()}).catch(fail)});
+
+/* intro: each pepper pops in alone, then the logo, then the curtains open */
+function intro(){const el=$('#intro'),stg=$('#ist'),lb=$('#ilbl');
+ if(matchMedia('(prefers-reduced-motion:reduce)').matches){el.remove();return}
+ stg.insertAdjacentHTML('afterbegin',V.map(v=>`<div class="ip">${pv(v)}</div>`).join(''));
+ const ps=[...stg.querySelectorAll('.ip')],timers=[],at=(ms,f)=>timers.push(setTimeout(f,ms));
+ const slot=i=>{const R=stg.clientWidth*.4,a=i/6*Math.PI*2-Math.PI/2;return `translate(${Math.cos(a)*R}px,${Math.sin(a)*R}px)`};
+ const STEP=430;
+ ps.forEach((p,i)=>{
+  at(250+i*STEP,()=>{p.style.opacity=1;p.style.transform='scale(2.1)';lb.textContent=V[i][L][0]});
+  at(250+i*STEP+260,()=>{p.style.transform=slot(i)+' scale(1)'})});
+ const tLogo=250+6*STEP+200;
+ at(tLogo,()=>{el.classList.add('fin');lb.textContent=T[L].h1a+' '+T[L].h1b});
+ const end=()=>{timers.forEach(clearTimeout);el.classList.add('fin','out');setTimeout(()=>el.remove(),1100)};
+ at(tLogo+1100,end);
+ $('#skip').onclick=end}
+
+fire($('#emb1'),{flame:0,sparks:.55,sv:.6,hf:.3,size:.05,rate:0,zone:()=>[0,1]});
+{const f1=$('#fl1');const g1=glfire(f1,{a:.92,g:1});if(!g1)f1.remove()}
+E2=glfire($('#emb2'),{a:.3,g:0,edge:1});
+let saved='en';try{saved=localStorage.getItem('samo-lang')||'en'}catch(e){}
+setLang(saved==='ar'?'ar':'en');
+show(0);auto=setInterval(()=>show((cur+1)%6),4200);
+intro();
+}
+</script>
+</body>
+</html>
